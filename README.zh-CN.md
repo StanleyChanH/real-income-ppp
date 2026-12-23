@@ -6,7 +6,7 @@
 [![Single file](https://img.shields.io/badge/build-single%20file-c4452c.svg)](index.html)
 [![No dependencies](https://img.shields.io/badge/dependencies-none-15140f.svg)](#从源码构建)
 
-[English](README.md) · [中文](README.zh-CN.md)
+[English](README.md) · [中文](README.zh-CN.md) · [Cloudflare Pages](https://real-income-ppp.pages.dev/) · [GitHub Pages](https://stanleychanh.github.io/real-income-ppp/)
 
 ---
 
@@ -138,7 +138,20 @@ test/                   node:test 测试：计算、文案、数据与构建产�
 
 ## 部署
 
+在线地址：
+
+- **Cloudflare Pages** — <https://real-income-ppp.pages.dev/>（直接上传部署，见下）
+- **GitHub Pages** — <https://stanleychanh.github.io/real-income-ppp/>（从仓库根目录提供）
+
 `index.html` 就是整个网站。要发布到 GitHub Pages，把仓库推上去，并在默认分支根目录开启 Pages 即可——站点本身不需要工作流。仓库自带的 `.github/workflows/update-data.yml` 只负责刷新数据。
+
+### Cloudflare Pages
+
+```bash
+npm run deploy:cloudflare
+```
+
+这条命令会构建 `index.html`、把它复制到 `dist/`，再把该目录上传到名为 `real-income-ppp` 的 Pages 项目（可用 `CLOUDFLARE_PROJECT=my-site` 覆盖项目名）。wrangler 通过 `npx` 拉取，无需安装；首次使用需先运行 `npx wrangler login`（或配置 `CLOUDFLARE_API_TOKEN` 与 `CLOUDFLARE_ACCOUNT_ID`）。只上传构建产物，所以源码不会暴露在 Pages 域名上。该项目没有绑定 Git，每次改动后重跑上面的命令即可。
 
 把 `package.json` 里的 `repository`、`homepage`、`bugs` 换成你自己的地址；只有设置了 `repository`，顶栏的 GitHub 图标与“源代码”链接才会显示。若托管在 `https://<user>.github.io/<repo>/` 这样的子路径下，页面里的链接要么是相对地址要么是外部地址，不需要额外改动。
 

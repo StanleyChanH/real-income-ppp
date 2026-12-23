@@ -14,7 +14,8 @@
     "audit": "node scripts/audit.mjs",
     "start": "node scripts/serve.mjs",
     "test": "node --test",
-    "verify": "node scripts/build.mjs && node --test && node scripts/audit.mjs"
+    "verify": "node scripts/build.mjs && node --test && node scripts/audit.mjs",
+    "deploy:cloudflare": "node scripts/build.mjs && node scripts/deploy-cloudflare.mjs"
   },
   "keywords": [
     "ppp",
@@ -30,7 +31,7 @@
     "url": "https://github.com/StanleyChanH/real-income-ppp"
   },
   "author": "",
-  "homepage": "https://stanleychanh.github.io/real-income-ppp/",
+  "homepage": "https://real-income-ppp.pages.dev/",
   "bugs": {
     "url": "https://github.com/StanleyChanH/real-income-ppp/issues"
   }

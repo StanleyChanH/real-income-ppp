@@ -1,6 +1,8 @@
 # 依赖与缓存 / Dependencies and caches
 node_modules/
 .cache/
+.wrangler/
+dist/
 
 # 系统文件 / OS files
 .DS_Store

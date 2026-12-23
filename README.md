@@ -6,7 +6,7 @@
 [![Single file](https://img.shields.io/badge/build-single%20file-c4452c.svg)](index.html)
 [![No dependencies](https://img.shields.io/badge/dependencies-none-15140f.svg)](#build-from-source)
 
-[English](README.md) · [中文](README.zh-CN.md)
+[English](README.md) · [中文](README.zh-CN.md) · [Cloudflare Pages](https://real-income-ppp.pages.dev/) · [GitHub Pages](https://stanleychanh.github.io/real-income-ppp/)
 
 ---
 
@@ -138,7 +138,20 @@ Edit `scripts/lib/reference.mjs`: display names (English, Chinese), the ISO 4217
 
 ## Deployment
 
+Live copies:
+
+- **Cloudflare Pages** — <https://real-income-ppp.pages.dev/> (direct upload; see below)
+- **GitHub Pages** — <https://stanleychanh.github.io/real-income-ppp/> (served from the repository root)
+
 `index.html` is the whole site. For GitHub Pages, push the repository and enable Pages from the default branch root — no workflow needed for the site itself. The included `.github/workflows/update-data.yml` only refreshes data.
+
+### Cloudflare Pages
+
+```bash
+npm run deploy:cloudflare
+```
+
+This builds `index.html`, copies it into `dist/` and uploads that folder to the `real-income-ppp` Pages project (override the name with `CLOUDFLARE_PROJECT=my-site`). Wrangler is fetched through `npx`, so nothing needs installing; the first run needs `npx wrangler login` (or `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`). Only the built page is uploaded, so source files are not exposed on the Pages domain. The project is not linked to Git, so redeploy with the command above after each change.
 
 Update `repository`, `homepage` and `bugs` in `package.json` to your own URLs; the GitHub icon in the masthead and the source links appear only when `repository` is set. Set the Pages URL prefix using `base` in a project site path if you host it under `https://<user>.github.io/<repo>/` (all links in the page are relative or external, so no other change is needed).
 
