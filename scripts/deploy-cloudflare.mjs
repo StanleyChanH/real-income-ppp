@@ -29,10 +29,18 @@ async function main() {
   await mkdir(OUT, { recursive: true });
   await copyFile(html, join(OUT, 'index.html'));
 
-  const bin = process.platform === 'win32' ? 'npx.cmd' : 'npx';
-  const args = ['-y', WRANGLER, 'pages', 'deploy', OUT, `--project-name=${PROJECT}`, '--branch=main', '--commit-dirty=true'];
+  const isWin = process.platform === 'win32';
+  const bin = isWin ? 'npx.cmd' : 'npx';
+  // Windows 上 npx.cmd 必须经 cmd.exe 启动，且传字符串命令行（不用参数数组，避免 DEP0190 警告）；
+  // 目录名固定为 dist、项目名先做白名单校验，所以没有注入面。
+  // On Windows npx.cmd needs cmd.exe and a command string (not an args array, which triggers DEP0190);
+  // the folder is the literal 'dist' and the project name is whitelisted, so there is nothing to inject.
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(PROJECT)) throw new Error(`invalid project name: ${PROJECT}`);
+  const argv = ['-y', WRANGLER, 'pages', 'deploy', 'dist', `--project-name=${PROJECT}`, '--branch=main', '--commit-dirty=true'];
   log(`发布 dist/index.html 到 Cloudflare Pages 项目 ${PROJECT}…`, `Deploying dist/index.html to Cloudflare Pages project ${PROJECT}…`);
-  const res = spawnSync(bin, args, { cwd: ROOT, stdio: 'inherit', shell: process.platform === 'win32' });
+  const res = isWin
+    ? spawnSync(`${bin} ${argv.join(' ')}`, { cwd: ROOT, stdio: 'inherit', shell: true })
+    : spawnSync(bin, argv, { cwd: ROOT, stdio: 'inherit' });
   if (res.status !== 0) throw new Error(`wrangler 退出码 ${res.status} / wrangler exited with ${res.status}`);
   log('完成。生产地址 / done. Production URL: https://' + PROJECT + '.pages.dev/', '');
 }
