@@ -1,0 +1,13 @@
+# 依赖与缓存 / Dependencies and caches
+node_modules/
+.cache/
+
+# 系统文件 / OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器 / Editors
+.vscode/
+.idea/
+*.swp

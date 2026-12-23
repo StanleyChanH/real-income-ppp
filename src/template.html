@@ -1,0 +1,388 @@
+<!doctype html>
+<!-- Real Income PPP · 购买力平价汇率计算器 / purchasing-power-parity converter
+     构建产物：由 scripts/build.mjs 将 src/ 内联为单个文件，可直接从 file:// 打开。
+     Built by scripts/build.mjs from src/ into one file that opens straight from file://. -->
+<html lang="zh-CN" data-zcode-design>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Real Income PPP · 购买力平价汇率计算器</title>
+  <meta name="description" content="基于世界银行最新购买力平价（PPP）数据，在 200 个经济体之间按实际购买力换算货币。">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23c4452c'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Georgia,serif' font-size='15' font-weight='700' fill='%23f7f1de'%3EI$%3C/text%3E%3C/svg%3E">
+  <!--INLINE:styles.css-->
+</head>
+<body>
+  <a class="skip" href="#converter" data-i18n="skip">跳到转换器</a>
+
+  <header class="masthead" data-od-id="masthead">
+    <div class="container strip">
+      <span data-i18n="stripSource">数据 · 世界银行《世界发展指标》</span>
+      <span class="dot" aria-hidden="true">/</span>
+      <span class="opt num">PA.NUS.PPP</span>
+      <span class="dot opt" aria-hidden="true">/</span>
+      <span class="opt num" id="strip-year">2025 年数据</span>
+      <span class="dot" aria-hidden="true">/</span>
+      <span class="num" id="strip-updated">更新于 2026-12-16</span>
+      <span class="dot" aria-hidden="true">/</span>
+      <span class="num" id="strip-count">202 个经济体</span>
+    </div>
+    <div class="container topnav">
+      <a class="brand" href="#converter">
+        <svg class="brand-mark" id="brand-mark" viewBox="0 0 32 32" aria-hidden="true"></svg>
+        <span>
+          <span class="brand-name">Real Income PPP</span>
+          <span class="brand-tag" data-i18n="brandTag">购买力平价汇率</span>
+        </span>
+      </a>
+      <nav data-i18n-attr="aria-label:navLabel">
+        <a href="#converter" data-i18n="navConverter">转换器</a>
+        <a href="#map" data-i18n="navMap">价格地图</a>
+        <a href="#ranking" data-i18n="navRanking">全部经济体</a>
+        <a href="#method" data-i18n="navMethod">方法与数据</a>
+      </nav>
+      <div class="lang" role="group" aria-label="语言 / Language">
+        <button type="button" data-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+      <a class="icon-link" id="repo-link" data-i18n-attr="aria-label:githubLabel" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="content">
+    <!-- ═══ I. 转换器 / converter ═══════════════════════════════════════ -->
+    <section class="section" id="converter" data-od-id="converter" aria-labelledby="h1">
+      <div class="container">
+        <div class="sec-rule">
+          <span class="numeral" aria-hidden="true">I.</span>
+          <span class="title" data-i18n="secConverter">购买力平价换算</span>
+          <span class="folio num">01 / 04</span>
+        </div>
+
+        <div class="hero-head">
+          <p class="eyebrow" id="eyebrow">世界银行 · 购买力平价 · 2025 年数据</p>
+          <h1 id="h1" data-i18n="h1">市场汇率说你的钱能换多少，购买力平价说你的钱能买多少。</h1>
+          <p class="lead" id="lead"></p>
+        </div>
+
+        <form class="note" id="note" autocomplete="off" novalidate>
+          <svg class="guilloche" id="guilloche" viewBox="0 0 400 400" aria-hidden="true"></svg>
+
+          <div class="side" data-side="from">
+            <div class="side-head">
+              <span class="side-label" data-i18n="fromLabel">来源 · From</span>
+              <span class="plate" id="plate-from">CN</span>
+              <span class="tag tag-older" id="older-from" hidden data-i18n="olderTag">数据较早</span>
+            </div>
+            <div class="side-main">
+              <div>
+                <label class="amount" for="amt-from">
+                  <span class="amount-cur num" id="cur-from" aria-hidden="true">¥</span>
+                  <input class="amount-input num" id="amt-from" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="100" aria-describedby="err-from">
+                  <span class="visually-hidden" id="alamt-from">中国的金额</span>
+                </label>
+                <p class="amount-error" id="err-from" role="alert"></p>
+              </div>
+              <button type="button" class="picker" id="pick-from" aria-haspopup="listbox" aria-expanded="false" aria-controls="pop-from">
+                <span class="picker-code" id="pcode-from" aria-hidden="true">CN</span>
+                <span class="picker-text" aria-hidden="true">
+                  <span class="picker-name" id="pname-from">中国 <span class="alt">China</span></span>
+                  <span class="picker-sub" id="psub-from">CNY · 1 国际元 = 3.3977</span>
+                </span>
+                <svg class="picker-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+            </div>
+            <p class="side-foot">
+              <span><span data-i18n="footIntl">1 国际元 =</span> <b class="num" id="intl-from">3.3977</b> <span id="curcode-from">CNY</span></span>
+              <span id="year-from">2025 年数据</span>
+            </p>
+          </div>
+
+          <div class="note-mid">
+            <div class="seal" aria-hidden="true">
+              <svg viewBox="0 0 100 100">
+                <circle class="seal-ring" cx="50" cy="50" r="47.5" stroke-width="2.4"/>
+                <circle class="seal-ring" cx="50" cy="50" r="43.5" stroke-width="0.8" stroke-dasharray="1.6 1.4"/>
+                <circle class="seal-ring" cx="50" cy="50" r="44.9" stroke-width="0.52"/>
+                <circle class="seal-ring" cx="50" cy="50" r="31" stroke-width="0.9"/>
+              </svg>
+              <div class="seal-value"><span class="u">Intl$</span><span class="v" id="seal-value">29.43</span></div>
+            </div>
+            <div class="rate-block">
+              <p class="rate-main"><span data-i18n="ratePpp">购买力汇率</span> <span class="num" id="rate-ppp">1 CNY = 0.29431 USD</span></p>
+              <p class="rate-sub"><span data-i18n="rateMarket">市场汇率</span> <span class="num" id="rate-market">1 CNY = 0.13909 USD</span></p>
+            </div>
+            <div class="note-actions">
+              <button type="button" class="btn btn-icon" id="swap" data-i18n-attr="aria-label:swap;title:swap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4"/><path d="M20 16H6M10 12l-4 4 4 4"/></svg>
+              </button>
+              <button type="button" class="btn" id="copy" data-i18n-attr="title:copyTitle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5.5A1.5 1.5 0 0 1 6.5 4H15"/></svg>
+                <span data-i18n="copy">复制</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="side" data-side="to">
+            <div class="side-head">
+              <span class="side-label" data-i18n="toLabel">目标 · To</span>
+              <span class="plate" id="plate-to">US</span>
+              <span class="tag tag-older" id="older-to" hidden data-i18n="olderTag">数据较早</span>
+            </div>
+            <div class="side-main">
+              <div>
+                <label class="amount" for="amt-to">
+                  <span class="amount-cur num" id="cur-to" aria-hidden="true">US$</span>
+                  <input class="amount-input num" id="amt-to" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="29.43" aria-describedby="err-to">
+                  <span class="visually-hidden" id="alamt-to">美国的金额</span>
+                </label>
+                <p class="amount-error" id="err-to" role="alert"></p>
+              </div>
+              <button type="button" class="picker" id="pick-to" aria-haspopup="listbox" aria-expanded="false" aria-controls="pop-to">
+                <span class="picker-code" id="pcode-to" aria-hidden="true">US</span>
+                <span class="picker-text" aria-hidden="true">
+                  <span class="picker-name" id="pname-to">美国 <span class="alt">United States</span></span>
+                  <span class="picker-sub" id="psub-to">USD · 1 国际元 = 1</span>
+                </span>
+                <svg class="picker-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+            </div>
+            <p class="side-foot">
+              <span><span data-i18n="footIntl">1 国际元 =</span> <b class="num" id="intl-to">1</b> <span id="curcode-to">USD</span></span>
+              <span id="year-to">2025 年数据</span>
+            </p>
+          </div>
+
+          <div class="popover" id="pop-from" data-open="false">
+            <div class="popover-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+              <input type="search" id="pop-search-from" role="combobox" aria-expanded="false" aria-controls="list-from" aria-autocomplete="list" autocomplete="off" placeholder="搜索国家/地区、货币或代码…" data-i18n-attr="placeholder:pickerSearch;aria-label:pickerSearch">
+            </div>
+            <div class="options" id="list-from" role="listbox" data-i18n-attr="aria-label:listFrom"></div>
+            <div class="popover-foot">
+              <span id="pop-count-from">202 个经济体</span>
+              <label class="switch"><input type="checkbox" id="stale-from"><span class="track"></span><span data-i18n="pickerStale">含数据较早的经济体</span></label>
+            </div>
+          </div>
+          <div class="popover" id="pop-to" data-open="false">
+            <div class="popover-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+              <input type="search" id="pop-search-to" role="combobox" aria-expanded="false" aria-controls="list-to" aria-autocomplete="list" autocomplete="off" placeholder="搜索国家/地区、货币或代码…" data-i18n-attr="placeholder:pickerSearch;aria-label:pickerSearch">
+            </div>
+            <div class="options" id="list-to" role="listbox" data-i18n-attr="aria-label:listTo"></div>
+            <div class="popover-foot">
+              <span id="pop-count-to">202 个经济体</span>
+              <label class="switch"><input type="checkbox" id="stale-to"><span class="track"></span><span data-i18n="pickerStale">含数据较早的经济体</span></label>
+            </div>
+          </div>
+        </form>
+
+        <div class="insight">
+          <div class="basket">
+            <p class="block-label" data-i18n="basketLabel">同样一篮子商品与服务</p>
+            <p class="basket-sentence" id="basket"></p>
+            <p class="basket-note" id="basket-note"></p>
+            <div class="income">
+              <label class="switch"><input type="checkbox" id="income-toggle"><span class="track"></span><span data-i18n="incomeToggle">把它当作一年的收入</span></label>
+              <p class="income-detail" id="income-detail" hidden></p>
+            </div>
+          </div>
+          <div class="compare">
+            <p class="block-label" data-i18n="compareLabel">两种价格</p>
+            <div class="compare-rows">
+              <div class="compare-row">
+                <span class="lbl" data-i18n="marketRow">按市场汇率兑换</span>
+                <span class="track"><span class="fill market" id="fill-market"></span></span>
+                <span class="val num" id="val-market">US$13.91</span>
+              </div>
+              <div class="compare-row">
+                <span class="lbl" data-i18n="pppRow">按购买力折算</span>
+                <span class="track"><span class="fill ppp" id="fill-ppp"></span></span>
+                <span class="val num" id="val-ppp">US$29.43</span>
+              </div>
+            </div>
+            <p class="compare-note" id="compare-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ II. 价格水平地图 / price-level map ═══════════════════════════ -->
+    <section class="section" id="map" data-od-id="map" aria-labelledby="h2-map">
+      <div class="container">
+        <div class="sec-rule">
+          <span class="numeral" aria-hidden="true">II.</span>
+          <span class="title" data-i18n="secMap">价格水平地图</span>
+          <span class="folio num">02 / 04</span>
+        </div>
+        <div class="map-head">
+          <h2 id="h2-map" data-i18n="mapTitle">你的钱在哪里更经花？</h2>
+          <p class="lead" data-i18n="mapLead"></p>
+        </div>
+        <div class="map-frame" id="map-frame">
+          <svg class="world" id="world" viewBox="-5 0 970 467" role="img" aria-labelledby="map-title map-desc">
+            <title id="map-title" data-i18n="mapTitle">你的钱在哪里更经花？</title>
+            <desc id="map-desc" data-i18n="mapDesc"></desc>
+            <defs>
+              <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="4" height="4" fill="var(--surface-2)"/>
+                <line x1="0" y1="0" x2="0" y2="4" stroke="var(--faint)" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <g id="layer-shapes"></g>
+            <g id="layer-dots"></g>
+            <g id="layer-rings"></g>
+          </svg>
+          <div class="map-tip" id="map-tip" data-open="false">
+            <p class="tip-name" id="tip-name"></p>
+            <dl id="tip-data"></dl>
+            <div class="actions">
+              <button type="button" class="btn btn-sm" id="tip-from" data-i18n="setFrom">设为来源</button>
+              <button type="button" class="btn btn-sm" id="tip-to" data-i18n="setTo">设为目标</button>
+            </div>
+          </div>
+        </div>
+        <div class="legend" id="legend">
+          <span class="title" data-i18n="legendTitle">价格水平指数（美国 = 100）</span>
+          <span class="scale" id="legend-scale"></span>
+          <span class="key"><svg viewBox="0 0 30 14" aria-hidden="true"><rect x="1" y="1" width="28" height="12" fill="url(#hatch)" stroke="var(--border-strong)"/></svg><span data-i18n="legendNoData">无数据</span></span>
+          <span class="key"><svg viewBox="0 0 30 14" aria-hidden="true"><circle cx="15" cy="7" r="3" fill="var(--fg)" stroke="var(--bg)" stroke-width="1.2"/></svg><span data-i18n="legendDot">面积过小的经济体</span></span>
+          <span class="key"><svg viewBox="0 0 30 14" aria-hidden="true"><path d="M2 7h26" stroke="var(--fg)" stroke-width="1.6" stroke-dasharray="3 2"/></svg><span data-i18n="legendOlder">数据年份较早</span></span>
+          <span class="key"><svg viewBox="0 0 30 14" aria-hidden="true"><rect x="2.5" y="1.5" width="25" height="11" fill="none" stroke="var(--fg)" stroke-width="1.6"/></svg><span data-i18n="legendFrom">来源</span></span>
+          <span class="key"><svg viewBox="0 0 30 14" aria-hidden="true"><rect x="2.5" y="1.5" width="25" height="11" fill="none" stroke="var(--accent)" stroke-width="2"/></svg><span data-i18n="legendTo">目标</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ III. 全部经济体 / all economies ══════════════════════════════ -->
+    <section class="section" id="ranking" data-od-id="ranking" aria-labelledby="h2-ranking">
+      <div class="container">
+        <div class="sec-rule">
+          <span class="numeral" aria-hidden="true">III.</span>
+          <span class="title" data-i18n="secRanking">全部经济体</span>
+          <span class="folio num">03 / 04</span>
+        </div>
+        <div class="map-head">
+          <h2 id="h2-ranking" data-i18n="rankingTitle">从最便宜到最贵，一次看全。</h2>
+          <p class="lead" data-i18n="rankingLead"></p>
+        </div>
+        <div class="controls">
+          <label class="search" for="q">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <input id="q" type="search" autocomplete="off" placeholder="搜索国家/地区、货币或代码…" data-i18n-attr="placeholder:searchPlaceholder;aria-label:searchPlaceholder">
+          </label>
+          <div class="chips" role="group" aria-labelledby="lbl-region">
+            <span class="chips-label" id="lbl-region" data-i18n="filterRegion">地区</span>
+            <span id="chips-region" style="display:contents"></span>
+          </div>
+          <div class="chips" role="group" aria-labelledby="lbl-income">
+            <span class="chips-label" id="lbl-income" data-i18n="filterIncome">收入分组</span>
+            <span id="chips-income" style="display:contents"></span>
+          </div>
+          <div class="chips" role="group" aria-labelledby="lbl-year">
+            <span class="chips-label" id="lbl-year" data-i18n="filterYear">数据年份</span>
+            <span id="chips-year" style="display:contents"></span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="ds-table" id="table">
+            <caption class="visually-hidden" data-i18n="tableCaption"></caption>
+            <thead>
+              <tr>
+                <th class="rank" scope="col" data-i18n="colRank">#</th>
+                <th scope="col" data-sort="name" aria-sort="none"><button type="button" data-i18n="colName">经济体</button></th>
+                <th scope="col" data-i18n="colCurrency">货币</th>
+                <th class="num-col" scope="col" data-i18n="colPpp">1 国际元 =</th>
+                <th class="num-col" scope="col" data-sort="pli" aria-sort="ascending"><button type="button" data-i18n="colPli">价格水平</button></th>
+                <th class="num-col" scope="col" data-sort="series" aria-sort="none"><button type="button" data-i18n="colTrend">十年走势</button></th>
+                <th class="num-col" scope="col" data-sort="gdp" aria-sort="none"><button type="button" data-i18n="colGdp">人均 GDP</button></th>
+                <th scope="col" data-i18n="colActions">用于转换</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+          <p class="table-empty" id="table-empty" hidden data-i18n="tableEmpty"></p>
+        </div>
+        <p class="table-foot"><span id="table-count"></span> <span id="table-hint"></span></p>
+      </div>
+    </section>
+
+    <!-- ═══ IV. 方法与数据 / method and data ═════════════════════════════ -->
+    <section class="section" id="method" data-od-id="method" aria-labelledby="h2-method">
+      <div class="container">
+        <div class="sec-rule">
+          <span class="numeral" aria-hidden="true">IV.</span>
+          <span class="title" data-i18n="secMethod">方法与数据</span>
+          <span class="folio num">04 / 04</span>
+        </div>
+        <div class="map-head">
+          <h2 id="h2-method" data-i18n="methodTitle">这个数字是怎么来的。</h2>
+          <p class="lead" data-i18n="methodLead"></p>
+        </div>
+        <div class="method-grid">
+          <article class="method">
+            <span class="no" aria-hidden="true">01</span>
+            <h3 data-i18n="m1Title">什么是购买力平价</h3>
+            <p data-i18n="m1Body"></p>
+          </article>
+          <article class="method">
+            <span class="no" aria-hidden="true">02</span>
+            <h3 data-i18n="m2Title">怎么换算</h3>
+            <p data-i18n="m2Body"></p>
+            <div class="formula" id="formula">
+              <div><span data-i18n="formulaTargetAmount">目标金额</span> <span class="op">=</span> <span data-i18n="formulaSourceAmount">来源金额</span> <span class="op">×</span> PPP(<span data-i18n="formulaTarget">目标</span>) <span class="op">÷</span> PPP(<span data-i18n="formulaSource">来源</span>)</div>
+              <div><span data-i18n="formulaMarket">市场汇率</span> <span class="op">=</span> PPP <span class="op">÷</span> (<span data-i18n="formulaPli">价格水平指数</span> <span class="op">÷</span> 100)</div>
+            </div>
+          </article>
+          <article class="method">
+            <span class="no" aria-hidden="true">03</span>
+            <h3 data-i18n="m3Title">数据从哪里来</h3>
+            <p id="m3-body"></p>
+            <p data-i18n="m3Note"></p>
+          </article>
+          <article class="method">
+            <span class="no" aria-hidden="true">04</span>
+            <h3 data-i18n="m4Title">需要留意的地方</h3>
+            <p data-i18n="m4Body"></p>
+          </article>
+        </div>
+        <div class="method-extra">
+          <div>
+            <h3 data-i18n="excludedTitle">未收录的经济体</h3>
+            <ul id="excluded-list"></ul>
+          </div>
+          <div>
+            <h3 data-i18n="creditsTitle">致谢</h3>
+            <ul>
+              <li id="credit-data"></li>
+              <li id="credit-map"></li>
+              <li id="credit-code"></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pagefoot" data-od-id="footer">
+    <div class="container inner">
+      <div>
+        <span class="brand-name">Real Income PPP</span>
+        <p data-i18n="footerNote"></p>
+      </div>
+      <nav data-i18n-attr="aria-label:footerNav" id="footer-links"></nav>
+    </div>
+    <div class="container fin">
+      <span class="word" id="fin-word">Intl$</span>
+      <span class="meta" id="fin-meta"></span>
+    </div>
+  </footer>
+
+  <!-- 数据块：由构建脚本内联 / data blocks inlined by the build script -->
+  <script type="application/json" id="data-economies">/*DATA:economies*/</script>
+  <script type="application/json" id="data-map">/*DATA:map*/</script>
+  <!--INLINE:js-->
+</body>
+</html>

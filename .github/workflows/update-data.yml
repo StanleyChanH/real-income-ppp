@@ -1,0 +1,38 @@
+name: Update World Bank data
+
+# 每月 1 日检查一次世界银行的更新；数据有变化时提交并创建 PR。
+# Runs once a month to pick up World Bank updates; commits and opens a pull request when data changes.
+on:
+  schedule:
+    - cron: '17 6 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch and validate the latest World Bank data
+        run: node scripts/update-data.mjs
+      - name: Rebuild the page
+        run: node scripts/build.mjs
+      - name: Run tests
+        run: node --test
+      - name: Open a pull request when data changed
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: 'data: refresh World Bank PPP indicators'
+          branch: data/world-bank-refresh
+          title: 'data: refresh World Bank PPP indicators'
+          body: |
+            Monthly refresh of `data/economies.json` and a rebuilt `index.html`.
+
+            `scripts/update-data.mjs` validated the new figures (United States = 1, price levels within range, currency units cross-checked) and `node --test` passed.
+          delete-branch: true

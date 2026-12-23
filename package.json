@@ -1,0 +1,37 @@
+{
+  "name": "real-income-ppp",
+  "version": "1.0.0",
+  "description": "PPP exchange-rate calculator built on World Bank data — single-file, bilingual (中文 / English) / 基于世界银行数据的购买力平价汇率计算器——单文件、双语",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "update-data": "node scripts/update-data.mjs",
+    "build-map": "node scripts/build-map.mjs",
+    "audit": "node scripts/audit.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test",
+    "verify": "node scripts/build.mjs && node --test && node scripts/audit.mjs"
+  },
+  "keywords": [
+    "ppp",
+    "purchasing-power-parity",
+    "exchange-rate",
+    "world-bank",
+    "converter",
+    "i18n",
+    "bilingual"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/StanleyChanH/real-income-ppp"
+  },
+  "author": "",
+  "homepage": "https://stanleychanh.github.io/real-income-ppp/",
+  "bugs": {
+    "url": "https://github.com/StanleyChanH/real-income-ppp/issues"
+  }
+}

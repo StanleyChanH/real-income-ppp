@@ -1,0 +1,5 @@
+# 行尾统一为 LF，避免不同系统提交时产生整文件差异。
+# Normalise line endings to LF so commits from different systems do not rewrite whole files.
+* text=auto eol=lf
+*.png binary
+*.ico binary
