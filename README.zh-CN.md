@@ -6,7 +6,7 @@
 [![Single file](https://img.shields.io/badge/build-single%20file-c4452c.svg)](index.html)
 [![No dependencies](https://img.shields.io/badge/dependencies-none-15140f.svg)](#从源码构建)
 
-[English](README.md) · [中文](README.zh-CN.md) · [Cloudflare Pages](https://real-income-ppp.pages.dev/) · [GitHub Pages](https://stanleychanh.github.io/real-income-ppp/)
+[English](README.md) · [中文](README.zh-CN.md) · [Cloudflare Pages](https://real-income-ppp-771.pages.dev/) · [GitHub Pages](https://stanleychanh.github.io/real-income-ppp/)
 
 ---
 
