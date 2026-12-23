@@ -140,7 +140,7 @@ Edit `scripts/lib/reference.mjs`: display names (English, Chinese), the ISO 4217
 
 Live copies:
 
-- **Cloudflare Pages** — <https://real-income-ppp.pages.dev/> (direct upload; see below)
+- **Cloudflare Pages** — <https://ppp.kittyhouse.top/> (built from this repository on every push)
 - **GitHub Pages** — <https://stanleychanh.github.io/real-income-ppp/> (served from the repository root)
 
 `index.html` is the whole site. For GitHub Pages, push the repository and enable Pages from the default branch root — no workflow needed for the site itself. The included `.github/workflows/update-data.yml` only refreshes data.

@@ -140,7 +140,7 @@ test/                   node:test 测试：计算、文案、数据与构建产�
 
 在线地址：
 
-- **Cloudflare Pages** — <https://real-income-ppp.pages.dev/>（直接上传部署，见下）
+- **Cloudflare Pages** — <https://ppp.kittyhouse.top/>（每次 push 后由 Cloudflare 自动构建）
 - **GitHub Pages** — <https://stanleychanh.github.io/real-income-ppp/>（从仓库根目录提供）
 
 `index.html` 就是整个网站。要发布到 GitHub Pages，把仓库推上去，并在默认分支根目录开启 Pages 即可——站点本身不需要工作流。仓库自带的 `.github/workflows/update-data.yml` 只负责刷新数据。
