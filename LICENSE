@@ -19,12 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Data and map attribution
-
-- Data: World Bank, World Development Indicators (PA.NUS.PPP, PA.NUS.GDP.PLI,
-  NY.GDP.PCAP.PP.CD), licensed under CC BY 4.0.
-- Map geometry: Natural Earth 1:110m (public domain) via world-atlas 2.0.2.
-- ISO 3166-1 numeric-to-alpha-3 table: derived from mledoze/countries (ODbL).
